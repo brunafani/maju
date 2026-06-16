@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Possibilidades — Maria Julia Martins</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FAF7F2;
+    --ink: #1A1612;
+    --gold: #B8872A;
+    --gold-light: #F5E8C8;
+    --muted: #7A6F65;
+    --border: #E2D8CE;
+    --blue: #185FA5;
+    --blue-light: #E6F1FB;
+    --sage: #4A6741;
+    --sage-light: #D6E4D4;
+    --coral: #D85A30;
+    --coral-light: #FAECE7;
+    --purple: #534AB7;
+    --purple-light: #EEEDFE;
+    --teal: #0F6E56;
+    --teal-light: #E1F5EE;
+    --rose: #9B3A5C;
+    --rose-light: #F5D9E4;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--cream); color: var(--ink); font-family: 'DM Sans', sans-serif; font-size: 15px; line-height: 1.75; }
+  @media print { .print-btn { display: none !important; } }
+  .print-btn { position: fixed; bottom: 32px; right: 32px; background: var(--ink); color: var(--cream); border: none; padding: 12px 22px; border-radius: 30px; font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: .1em; cursor: pointer; z-index: 100; box-shadow: 0 4px 20px rgba(0,0,0,.25); }
+
+  /* CAPA */
+  .cover { min-height: 100vh; display: grid; grid-template-rows: 1fr auto; position: relative; overflow: hidden; background: #1C0E1A; }
+  .cover-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(155,58,92,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(155,58,92,.08) 1px, transparent 1px); background-size: 48px 48px; }
+  .cover-accent { position: absolute; top: -120px; right: -80px; width: 520px; height: 520px; border-radius: 50%; background: radial-gradient(circle, rgba(155,58,92,.2) 0%, transparent 70%); }
+  .cover-accent2 { position: absolute; bottom: 60px; left: -100px; width: 400px; height: 400px; border-radius: 50%; background: radial-gradient(circle, rgba(184,135,42,.12) 0%, transparent 70%); }
+  .cover-content { position: relative; z-index: 2; display: flex; flex-direction: column; justify-content: center; padding: 80px 72px; max-width: 860px; }
+  .cover-label { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); margin-bottom: 32px; display: flex; align-items: center; gap: 14px; }
+  .cover-label::before { content: ''; display: inline-block; width: 32px; height: 1px; background: var(--gold); }
+  .cover-title { font-family: 'Playfair Display', serif; font-size: clamp(44px, 6vw, 72px); font-weight: 900; line-height: 1.05; color: var(--cream); margin-bottom: 12px; }
+  .cover-title em { font-style: italic; color: #E89AB8; }
+  .cover-subtitle { font-family: 'Playfair Display', serif; font-size: clamp(18px, 2.5vw, 22px); font-weight: 400; font-style: italic; color: rgba(250,247,242,.45); margin-bottom: 56px; line-height: 1.4; }
+  .cover-meta { display: flex; flex-direction: column; gap: 6px; }
+  .cover-meta-row { font-size: 13px; color: rgba(250,247,242,.4); font-family: 'DM Mono', monospace; letter-spacing: .04em; }
+  .cover-meta-row span { color: rgba(250,247,242,.75); }
+  .cover-footer { position: relative; z-index: 2; padding: 28px 72px; border-top: 1px solid rgba(250,247,242,.08); display: flex; justify-content: space-between; align-items: center; }
+  .cover-footer-text { font-family: 'DM Mono', monospace; font-size: 11px; color: rgba(250,247,242,.3); letter-spacing: .08em; }
+  .cover-tag { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--gold); background: rgba(184,135,42,.12); border: 1px solid rgba(184,135,42,.25); padding: 5px 14px; border-radius: 20px; }
+
+  /* BODY */
+  .body-wrap { max-width: 860px; margin: 0 auto; padding: 80px 48px 120px; }
+  .section { margin-bottom: 80px; }
+  .section-label { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-bottom: 20px; display: flex; align-items: center; gap: 12px; }
+  .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+  .section-title { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 700; line-height: 1.2; margin-bottom: 24px; color: var(--ink); }
+  .section-title em { font-style: italic; color: var(--rose); }
+  .section-title em.gold { color: var(--gold); }
+  .divider { height: 1px; background: var(--border); margin: 60px 0; }
+
+  .highlight-box { background: #1C0E1A; border-radius: 16px; padding: 48px 52px; color: var(--cream); position: relative; overflow: hidden; margin-bottom: 28px; }
+  .highlight-box::before { content: ''; position: absolute; top: -60px; right: -60px; width: 280px; height: 280px; border-radius: 50%; background: radial-gradient(circle, rgba(155,58,92,.2) 0%, transparent 70%); }
+  .highlight-title { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; font-style: italic; color: var(--cream); margin-bottom: 16px; position: relative; }
+  .highlight-para { font-size: 14px; line-height: 1.85; color: rgba(250,247,242,.72); margin-bottom: 14px; position: relative; }
+  .highlight-para:last-child { margin-bottom: 0; }
+  .highlight-para strong { color: var(--cream); font-weight: 500; }
+  .highlight-para em { color: #E89AB8; }
+
+  /* QUESTÕES */
+  .question-list { display: flex; flex-direction: column; gap: 12px; }
+  .question-item { background: white; border: 1px solid var(--border); border-left: 4px solid var(--rose); border-radius: 12px; padding: 18px 22px; font-size: 14px; color: var(--ink); line-height: 1.65; }
+  .question-item strong { display: block; font-weight: 600; margin-bottom: 4px; }
+  .question-item span { font-size: 13px; color: var(--muted); }
+
+  /* MODELOS */
+  .model-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin-bottom: 28px; }
+  .model-card { background: white; border: 1px solid var(--border); border-radius: 12px; padding: 22px; }
+  .model-name { font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+  .model-role { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: .08em; color: var(--rose); text-transform: uppercase; margin-bottom: 10px; }
+  .model-text { font-size: 13px; color: var(--muted); line-height: 1.65; }
+
+  /* OPORTUNIDADES */
+  .opp-grid { display: flex; flex-direction: column; gap: 14px; }
+  .opp-card { background: white; border: 1px solid var(--border); border-radius: 14px; padding: 24px 28px; position: relative; overflow: hidden; }
+  .opp-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; }
+  .opp-card.tier1::before { background: var(--rose); }
+  .opp-card.tier2::before { background: var(--gold); }
+  .opp-card.tier3::before { background: var(--teal); }
+  .opp-card.lit::before { background: var(--purple); }
+  .opp-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 10px; }
+  .opp-title { font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 700; color: var(--ink); line-height: 1.3; }
+  .opp-univ { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: .08em; color: var(--muted); text-transform: uppercase; margin-top: 3px; }
+  .fit-badge { font-family: 'DM Mono', monospace; font-size: 11px; font-weight: 700; padding: 4px 12px; border-radius: 20px; flex-shrink: 0; }
+  .fit-badge.high { background: var(--rose-light); color: var(--rose); }
+  .fit-badge.med { background: var(--gold-light); color: var(--gold); }
+  .fit-badge.ok { background: var(--teal-light); color: var(--teal); }
+  .opp-desc { font-size: 13px; color: var(--muted); line-height: 1.7; margin-bottom: 12px; }
+  .opp-desc strong { color: var(--ink); font-weight: 500; }
+  .opp-meta { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+  .opp-tag { font-family: 'DM Mono', monospace; font-size: 10px; padding: 3px 10px; border-radius: 20px; }
+  .opp-card.tier1 .opp-tag { background: var(--rose-light); color: var(--rose); }
+  .opp-card.tier2 .opp-tag { background: var(--gold-light); color: var(--gold); }
+  .opp-card.tier3 .opp-tag { background: var(--teal-light); color: var(--teal); }
+  .opp-card.lit .opp-tag { background: var(--purple-light); color: var(--purple); }
+  .opp-link { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--rose); text-decoration: none; border-bottom: 1px solid rgba(155,58,92,.3); padding-bottom: 1px; margin-right: 10px; }
+  .deadline-badge { font-family: 'DM Mono', monospace; font-size: 10px; padding: 3px 10px; border-radius: 20px; }
+  .deadline-open { background: var(--sage-light); color: var(--sage); }
+  .deadline-soon { background: #FAEEDA; color: #854F0B; }
+  .deadline-check { background: #F0F0F0; color: #888; }
+
+  .tier-header { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; margin-top: 36px; }
+  .tier-label { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; padding: 5px 14px; border-radius: 20px; }
+  .tier-label.t1 { background: var(--rose-light); color: var(--rose); }
+  .tier-label.t2 { background: var(--gold-light); color: var(--gold); }
+  .tier-label.t3 { background: var(--teal-light); color: var(--teal); }
+  .tier-label.tlit { background: var(--purple-light); color: var(--purple); }
+  .tier-title { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: var(--ink); }
+</style>
+</head>
+<body>
+
+<!-- CAPA -->
+<div class="cover">
+  <div class="cover-grid"></div>
+  <div class="cover-accent"></div>
+  <div class="cover-accent2"></div>
+  <div class="cover-content">
+    <div class="cover-label">Possibilidades · Para decidir juntas</div>
+    <h1 class="cover-title">Maria Julia<br><em>Martins</em></h1>
+    <p class="cover-subtitle">Doutorado, pesquisa e literatura —<br>um mapa de caminhos reais</p>
+    <div class="cover-meta">
+      <div class="cover-meta-row">documento · <span>Mapa de possibilidades acadêmicas e literárias</span></div>
+      <div class="cover-meta-row">base · <span>LSE MSc com Distinção, tese sobre governança de dados em favelas, AIPJ Berlim</span></div>
+      <div class="cover-meta-row">preparado em · <span>Junho de 2026</span></div>
+    </div>
+  </div>
+  <div class="cover-footer">
+    <div class="cover-footer-text">Para uma Carreira sem Fronteiras · Mentoria Internacional</div>
+    <div class="cover-tag">Academia · Literatura · Tecnologia · Sul Global</div>
+  </div>
+</div>
+
+<!-- CORPO -->
+<div class="body-wrap">
+
+  <!-- ANTES DE DECIDIR -->
+  <div class="section">
+    <div class="section-label">Antes de decidir</div>
+    <h2 class="section-title">As perguntas certas para <em>você mesma</em></h2>
+
+    <div class="highlight-box">
+      <div class="highlight-title">Não existe resposta errada aqui. Existe a sua resposta.</div>
+      <p class="highlight-para">Você tem um perfil que abre portas em pelo menos três direções diferentes: doutorado em ciências humanas/mídia/STS, pesquisa aplicada em think tanks e organizações de direitos digitais, e escrita literária e ensaística. Essas direções não são mutuamente exclusivas no longo prazo, mas no curto prazo exigem escolhas de tempo e energia. <strong>Este documento existe para te ajudar a pensar, não para te dizer o que fazer.</strong></p>
+      <p class="highlight-para">As perguntas abaixo não têm respostas certas. São convites para reflexão antes do nosso próximo encontro. <em>O que você responder vai guiar o que trabalhamos juntas.</em></p>
+    </div>
+
+    <div class="question-list">
+      <div class="question-item">
+        <strong>Quando você imagina o seu dia de trabalho daqui a 5 anos, o que você está fazendo?</strong>
+        <span>Escrevendo artigos acadêmicos? Escrendo ensaios pessoais? Pesquisando para uma organização? Dando aulas? Uma combinação? Isso revela o estilo de vida que você quer, não só a carreira.</span>
+      </div>
+      <div class="question-item">
+        <strong>A tese da LSE foi um fim em si mesma ou o início de algo?</strong>
+        <span>Se você sente que tem mais a dizer sobre governança de dados, resistência digital e Sul Global, o doutorado faz sentido. Se a tese foi um exercício que abriu uma voz e você quer usá-la para escrever para pessoas, não para pares acadêmicos, a literatura pode ser o caminho.</span>
+      </div>
+      <div class="question-item">
+        <strong>Você quer escrever para ser lida por especialistas ou por qualquer pessoa?</strong>
+        <span>Essa é a diferença central entre academia e literatura. Pesquisadoras como Safiya Noble e Ruha Benjamin fazem as duas coisas, mas começaram por um dos lados. Por qual você quer começar?</span>
+      </div>
+      <div class="question-item">
+        <strong>Você está disposta a morar fora do Brasil por 3 a 4 anos para um doutorado?</strong>
+        <span>A maioria dos programas europeus financiados exige presença física. Isso é uma escolha de vida real, não só acadêmica. Se a resposta for não agora, existem outros caminhos.</span>
+      </div>
+      <div class="question-item">
+        <strong>O que você quer que exista no mundo que não existe ainda?</strong>
+        <span>Uma tese? Um livro? Um artigo que muda como alguém pensa sobre IA? Uma coluna? Um romance? A resposta a essa pergunta costuma ser mais honesta do que qualquer análise de mercado.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- MODELOS DE TRAJETÓRIA -->
+  <div class="section">
+    <div class="section-label">Referências de trajetória</div>
+    <h2 class="section-title">Pessoas que <em class="gold">fizeram as duas coisas</em></h2>
+
+    <p style="font-size:14px;color:var(--muted);margin-bottom:24px;line-height:1.7;">Essas pesquisadoras são exemplos de trajetórias que combinam rigor acadêmico com escrita acessível e voz literária. Não são modelos para copiar — são provas de que o caminho que você está considerando é real e tem precedente.</p>
+
+    <div class="model-grid">
+      <div class="model-card">
+        <div class="model-name">Safiya Umoja Noble</div>
+        <div class="model-role">Academia + Livro para grandes públicos</div>
+        <div class="model-text">Professora na UCLA. Tese sobre algoritmos e racismo virou "Algorithms of Oppression" (2018), best-seller acadêmico lido por ativistas, jornalistas e pesquisadoras. Começa na academia, chega ao público amplo.</div>
+      </div>
+      <div class="model-card">
+        <div class="model-name">Ruha Benjamin</div>
+        <div class="model-role">Academia + Escrita acessível</div>
+        <div class="model-text">Professora em Princeton. "Race After Technology" (2019) é rigoroso e também altamente acessível. Escreve para ativistas, políticas e pesquisadoras ao mesmo tempo. Lança coluna e newsletter junto com o trabalho acadêmico.</div>
+      </div>
+      <div class="model-card">
+        <div class="model-name">Kate Crawford</div>
+        <div class="model-role">Think tank + Livro + Academia</div>
+        <div class="model-role" style="margin-top:-6px">Microsoft Research + NYU + Escritora</div>
+        <div class="model-text">"Atlas of AI" (2021) nasceu de pesquisa aplicada em think tank, não de tese. Mostra que o doutorado não é o único caminho para impacto acadêmico e literário.</div>
+      </div>
+      <div class="model-card">
+        <div class="model-name">Virginia Eubanks</div>
+        <div class="model-role">Jornalismo investigativo + Academia</div>
+        <div class="model-text">"Automating Inequality" (2018) combina pesquisa etnográfica com narrativa jornalística. Professora na SUNY Albany. Mostra como a escrita de não-ficção pode ser ao mesmo tempo rigorosa e literária.</div>
+      </div>
+      <div class="model-card">
+        <div class="model-name">Chimamanda Ngozi Adichie</div>
+        <div class="model-role">Literatura + Ensaio + Palestras</div>
+        <div class="model-text">Não é pesquisadora de tecnologia, mas é o modelo de escritora que combina ficção, ensaio pessoal e pensamento político com voz inconfundível. O "Bosque da Princesa" tem algo dessa sensibilidade.</div>
+      </div>
+      <div class="model-card">
+        <div class="model-name">Tressie McMillan Cottom</div>
+        <div class="model-role">Academia + Coluna + Livro + Newsletter</div>
+        <div class="model-text">Professora na UNC Chapel Hill. Escreve coluna no NYT, tem newsletter, livros acadêmicos e um livro de ensaios pessoais. Talvez o modelo mais próximo do que você pode construir: rigor acadêmico com voz literária real.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- PROGRAMAS ACADÊMICOS -->
+  <div class="section">
+    <div class="section-label">Doutorados mapeados por adequação ao perfil</div>
+    <h2 class="section-title">Programas reais para <em>o seu perfil específico</em></h2>
+
+    <p style="font-size:14px;color:var(--muted);margin-bottom:8px;line-height:1.7;">Os programas abaixo foram escolhidos especificamente para o cruzamento que é seu: tecnologia crítica, Sul Global, estudos de mídia, dados e cultura. Não são programas de Literatura Comparada clássica. São programas onde a tese da LSE faria sentido como ponto de partida para um projeto de doutorado.</p>
+
+    <!-- TIER 1 -->
+    <div class="tier-header">
+      <div class="tier-label t1">Tier 1 · Encaixe direto</div>
+      <div class="tier-title">Melhor alinhamento com a tese e o perfil</div>
+    </div>
+
+    <div class="opp-grid">
+
+      <div class="opp-card tier1">
+        <div class="opp-header">
+          <div>
+            <div class="opp-title">PhD in Digital Humanities — Cultures, Media & Critical AI</div>
+            <div class="opp-univ">King's College London · Reino Unido</div>
+          </div>
+          <div class="fit-badge high">9/10</div>
+        </div>
+        <p class="opp-desc">O Departamento de Digital Humanities do KCL é um dos mais prestigiosos do mundo na área, com pesquisa em <strong>critical algorithm studies, platform studies, digital media, gender e transnationalism</strong>. Não exige habilidades técnicas fixas — o foco é na investigação crítica e teórica. A tese da Maria Julia sobre governança alternativa de dados em favelas encaixa diretamente. O KCL também tem o programa ADAPT-AI, financiado pelo AHRC, sobre audiências, IA e tecnologias criativas. <strong>13 bolsas integrais disponíveis para Artes e Humanidades em 2026.</strong></p>
+        <div class="opp-meta">
+          <span class="opp-tag">Bolsa integral disponível</span>
+          <span class="opp-tag">Londres</span>
+          <span class="opp-tag">Critical AI</span>
+          <span class="opp-tag">Digital Humanities</span>
+        </div>
+        <a class="opp-link" href="https://www.kcl.ac.uk/study/postgraduate-research/areas/digital-humanities-research-mphil-phd" target="_blank">kcl.ac.uk → PhD Digital Humanities</a>
+        <a class="opp-link" href="https://www.kcl.ac.uk/news/arts-humanities-doctoral-school-studentship-applications-for-2026-now-open" target="_blank">Bolsas 2026 → candidatar agora</a>
+        <span class="deadline-badge deadline-open">Candidaturas abertas</span>
+      </div>
+
+      <div class="opp-card tier1">
+        <div class="opp-header">
+          <div>
+            <div class="opp-title">MPhil/PhD in Media, Culture & Creative Industries</div>
+            <div class="opp-univ">SOAS University of London · Reino Unido</div>
+          </div>
+          <div class="fit-badge high">9/10</div>
+        </div>
+        <p class="opp-desc">O SOAS é a universidade britânica com maior especialização em Ásia, África e América Latina — exatamente o contexto de pesquisa da Maria Julia. O departamento de Media Studies tem foco em <strong>decolonial approaches, Global South media, digital cultures e cultural production</strong>. Uma tese sobre governança de dados e resistência digital em favelas brasileiras seria recebida como contribuição original e relevante. <strong>Deadline para doutorado: 15 de junho de 2026.</strong></p>
+        <div class="opp-meta">
+          <span class="opp-tag">Sul Global</span>
+          <span class="opp-tag">Decolonial</span>
+          <span class="opp-tag">Londres</span>
+          <span class="opp-tag">Media Studies</span>
+        </div>
+        <a class="opp-link" href="https://www.soas.ac.uk/study/phd" target="_blank">soas.ac.uk → PhD programmes</a>
+        <span class="deadline-badge deadline-soon">Deadline: 15 Jun 2026</span>
+      </div>
+
+      <div class="opp-card tier1">
+        <div class="opp-header">
+          <div>
+            <div class="opp-title">PhD in Digital Humanities, Cultures and Media</div>
+            <div class="opp-univ">University of Manchester · Reino Unido</div>
+          </div>
+          <div class="fit-badge high">8/10</div>
+        </div>
+        <p class="opp-desc">O Centre for Digital Humanities, Cultures, and Media da Manchester cobre <strong>critical algorithm studies, platform studies, digital economy, gender e machine vision</strong>. O programa permite auditar cursos do MA in Digital Media, Culture and Society. É desenhado para pesquisadoras com background em humanidades e ciências sociais, sem exigência de habilidades técnicas. <strong>Encaixe direto com a tese da LSE.</strong></p>
+        <div class="opp-meta">
+          <span class="opp-tag">Manchester</span>
+          <span class="opp-tag">Critical algorithms</span>
+          <span class="opp-tag">Humanidades digitais</span>
+        </div>
+        <a class="opp-link" href="https://www.manchester.ac.uk/study/postgraduate-research/programmes/list/21589/phd-digital-humanities-cultures-and-media/" target="_blank">manchester.ac.uk → PhD Digital Humanities</a>
+        <span class="deadline-badge deadline-check">Verificar deadline</span>
+      </div>
+
+      <div class="opp-card tier1">
+        <div class="opp-header">
+          <div>
+            <div class="opp-title">MA Cultural Data & AI → Research PhD</div>
+            <div class="opp-univ">University of Amsterdam · Países Baixos</div>
+          </div>
+          <div class="fit-badge high">8/10</div>
+        </div>
+        <p class="opp-desc">Amsterdam tem o MA em Cultural Data & AI (Media Studies), um programa de 12 meses que é caminho natural para doutorado. O departamento de Media Studies tem pesquisa ativa em <strong>platform governance, data cultures, algorithmic media e estudos críticos de IA</strong>. Para pesquisadoras internacionais, o MA funciona como porta de entrada para o PhD financiado pela universidade. O ecossistema de Amsterdã em direitos digitais (Access Now, EDRi) também é um ativo real para quem quer combinar academia e ativismo.</p>
+        <div class="opp-meta">
+          <span class="opp-tag">Amsterdam</span>
+          <span class="opp-tag">IA e cultura</span>
+          <span class="opp-tag">Media Studies</span>
+          <span class="opp-tag">Direitos digitais</span>
+        </div>
+        <a class="opp-link" href="https://www.uva.nl/en/programmes/masters/media-studies-cultural-data-and-ai/cultural-data-and-ai.html" target="_blank">uva.nl → MA Cultural Data & AI</a>
+        <span class="deadline-badge deadline-check">Verificar deadline</span>
+      </div>
+
+    </div>
+
+    <!-- TIER 2 -->
+    <div class="tier-header">
+      <div class="tier-label t2">Tier 2 · Fora do eixo tradicional</div>
+      <div class="tier-title">Alternativas com financiamento e abordagem diferente</div>
+    </div>
+
+    <div class="opp-grid">
+
+      <div class="opp-card tier2">
+        <div class="opp-header">
+          <div>
+            <div class="opp-title">PhD in Humanities — Cultural Research / Institute of Foreign Languages</div>
+            <div class="opp-univ">University of Tartu · Estônia</div>
+          </div>
+          <div class="fit-badge med">7/10</div>
+        </div>
+        <p class="opp-desc">A Universidade de Tartu é uma das mais antigas da Europa do Norte e tem programas de doutorado em Humanidades com foco em Estudos Culturais, Folklorística, Literatura Comparada e Etnologia. <strong>Todas as posições são pagas como Junior Research Fellow (mínimo €2.100/mês por 4 anos).</strong> As entrevistas online para o ciclo 2026 acontecem em 30 de junho e 2 de julho de 2026 via Zoom. Candidatos podem propor seu próprio tema. É uma alternativa acessível para quem quer Europa com financiamento garantido e baixo custo de vida (Tallinn é a capital da Estônia, muito mais acessível que Londres ou Amsterdam).</p>
+        <div class="opp-meta">
+          <span class="opp-tag">€2.100/mês garantido</span>
+          <span class="opp-tag">4 anos</span>
+          <span class="opp-tag">Estônia</span>
+          <span class="opp-tag">Tema livre</span>
+        </div>
+        <a class="opp-link" href="https://ut.ee/en/content/phd-open-calls" target="_blank">ut.ee → PhD Open Calls 2026</a>
+        <span class="deadline-badge deadline-soon">Entrevistas: Jun/Jul 2026</span>
+      </div>
+
+      <div class="opp-card tier2">
+        <div class="opp-header">
+          <div>
+            <div class="opp-title">Fellowship Barbro Klein — Advanced Research in Humanities</div>
+            <div class="opp-univ">Swedish Collegium for Advanced Study (SCAS) · Suécia</div>
+          </div>
+          <div class="fit-badge med">7/10</div>
+        </div>
+        <p class="opp-desc">O SCAS é um institute for advanced study residencial em Uppsala. O Fellowship Barbro Klein apoia pesquisa avançada em humanidades e ciências sociais com foco em <strong>diversidade cultural, herança cultural, criatividade e resistência pública</strong>. <strong>Prioriza pesquisadoras de países não-ocidentais e gêneros sub-representados.</strong> É um fellowship, não um doutorado — mas pode ser o primeiro passo para construir uma rede acadêmica europeia antes de candidatar para um PhD. O deadline para 2027-2028 era 1 de junho de 2026 — monitorar o próximo ciclo.</p>
+        <div class="opp-meta">
+          <span class="opp-tag">Fellowship residencial</span>
+          <span class="opp-tag">Suécia</span>
+          <span class="opp-tag">Sul Global prioritário</span>
+          <span class="opp-tag">Humanidades</span>
+        </div>
+        <a class="opp-link" href="https://www.svet.lu.se/en/barbro-klein-fellowship" target="_blank">scas.ac.se → Barbro Klein Fellowship</a>
+        <span class="deadline-badge deadline-check">Monitorar próximo ciclo</span>
+      </div>
+
+      <div class="opp-card tier2">
+        <div class="opp-header">
+          <div>
+            <div class="opp-title">PhD em University of Antwerp — Prison Media, Arts & Justice</div>
+            <div class="opp-univ">University of Antwerp · Bélgica</div>
+          </div>
+          <div class="fit-badge med">6/10</div>
+        </div>
+        <p class="opp-desc">A Universidade de Antuérpia tem uma vaga de doutorado financiada sobre <strong>Prison Media, Arts and Justice Research</strong> — que combina estudos culturais, mídia e questões de justiça social. Não é um encaixe direto, mas o tema conversa com a pesquisa da Maria Julia sobre resistência e governança em contextos de marginalização. Bélgica tem custo de vida mais acessível que UK e o ecossistema de policy da UE em Bruxelas é um ativo para pesquisadoras em tecnologia e governança.</p>
+        <div class="opp-meta">
+          <span class="opp-tag">Financiada</span>
+          <span class="opp-tag">Bélgica</span>
+          <span class="opp-tag">Justiça social</span>
+          <span class="opp-tag">Mídia e cultura</span>
+        </div>
+        <a class="opp-link" href="https://www.uantwerpen.be/en/research/research-groups/media-culture-gender/" target="_blank">uantwerpen.be → Media, Culture & Gender</a>
+        <span class="deadline-badge deadline-check">Verificar vagas abertas</span>
+      </div>
+
+    </div>
+
+    <!-- TEMAS COMPETITIVOS -->
+    <div class="tier-header">
+      <div class="tier-label t3">Temas de tese competitivos</div>
+      <div class="tier-title">O que você pode propor que seria original e relevante</div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+      <div style="background:white;border:1px solid var(--border);border-left:3px solid var(--teal);border-radius:12px;padding:20px;">
+        <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin-bottom:8px;">Alta relevância agora</div>
+        <div style="font-weight:600;font-size:14px;color:var(--ink);margin-bottom:6px;">IA e narrativas do Sul Global</div>
+        <div style="font-size:13px;color:var(--muted);line-height:1.65;">Como comunidades periféricas constroem narrativas alternativas sobre IA e dados. Extensão direta da tese da LSE para o contexto do AI Act e da regulação global de IA.</div>
+      </div>
+      <div style="background:white;border:1px solid var(--border);border-left:3px solid var(--teal);border-radius:12px;padding:20px;">
+        <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin-bottom:8px;">Alta relevância agora</div>
+        <div style="font-weight:600;font-size:14px;color:var(--ink);margin-bottom:6px;">Feminismos digitais latino-americanos</div>
+        <div style="font-size:13px;color:var(--muted);line-height:1.65;">Produção cultural feminista em plataformas digitais na América Latina. Conecta tecnologia, gênero e identidade cultural — três eixos fortes do perfil da Maria Julia.</div>
+      </div>
+      <div style="background:white;border:1px solid var(--border);border-left:3px solid var(--teal);border-radius:12px;padding:20px;">
+        <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin-bottom:8px;">Emergente</div>
+        <div style="font-weight:600;font-size:14px;color:var(--ink);margin-bottom:6px;">Colonialidade dos algoritmos e literatura</div>
+        <div style="font-size:13px;color:var(--muted);line-height:1.65;">Como a IA generativa reproduz ou desafia hierarquias coloniais na produção literária e cultural. Conecta o ensaio de data colonialism com a dimensão literária do perfil dela.</div>
+      </div>
+      <div style="background:white;border:1px solid var(--border);border-left:3px solid var(--teal);border-radius:12px;padding:20px;">
+        <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin-bottom:8px;">Emergente</div>
+        <div style="font-weight:600;font-size:14px;color:var(--ink);margin-bottom:6px;">Infraestrutura de dados e territórios urbanos</div>
+        <div style="font-size:13px;color:var(--muted);line-height:1.65;">Os impactos territoriais e comunitários da expansão de data centers e infraestrutura digital em cidades do Sul Global. Extensão direta do trabalho atual na AIPJ.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- TRILHA LITERÁRIA -->
+  <div class="section">
+    <div class="section-label">Se o caminho for a escrita</div>
+    <h2 class="section-title">A trilha <em>literária</em> concreta</h2>
+
+    <p style="font-size:14px;color:var(--muted);margin-bottom:24px;line-height:1.7;">Se a decisão for priorizar a escrita sobre o doutorado — ou construir as duas em paralelo — aqui estão os próximos passos concretos, em ordem de urgência.</p>
+
+    <div class="opp-grid">
+
+      <div class="opp-card lit">
+        <div class="opp-header">
+          <div>
+            <div class="opp-title">Editar "Bosque da Princesa" e submeter</div>
+            <div class="opp-univ">Piauí · Quatro Cinco Um · Serrote · Granta em português</div>
+          </div>
+          <div class="fit-badge high">Agora</div>
+        </div>
+        <p class="opp-desc">O texto já existe. A voz já existe. O que falta é uma revisão editorial focada — cortes, ritmo, clareza do arco — e escolher o destino certo. <strong>Piauí</strong> publica ensaio pessoal com perspectiva crítica e cultural. <strong>Quatro Cinco Um</strong> tem seção de ensaio literário. <strong>Serrote</strong> é a revista de ensaio mais respeitada do Brasil. A primeira publicação cria trajetória e abre portas para as seguintes.</p>
+        <div class="opp-meta">
+          <span class="opp-tag">Primeiro passo</span>
+          <span class="opp-tag">Português</span>
+          <span class="opp-tag">Ensaio pessoal</span>
+        </div>
+        <a class="opp-link" href="https://piaui.folha.uol.com.br/" target="_blank">piaui.folha.uol.com.br</a>
+        <a class="opp-link" href="https://quatrocincoum.com.br/" target="_blank">quatrocincoum.com.br</a>
+        <a class="opp-link" href="https://editoraipsis.com.br/serrote/" target="_blank">Serrote</a>
+      </div>
+
+      <div class="opp-card lit">
+        <div class="opp-header">
+          <div>
+            <div class="opp-title">Derivar ensaio da tese para publicação em inglês</div>
+            <div class="opp-univ">Logic Magazine · n+1 · Real Life · Rest of World</div>
+          </div>
+          <div class="fit-badge high">Próximas 6 semanas</div>
+        </div>
+        <p class="opp-desc">A tese tem argumento original, metodologia rigorosa e achados concretos. Um ensaio de 4.000–6.000 palavras com voz mais acessível seria a <strong>primeira publicação em inglês</strong> — e criaria visibilidade real no mercado de think tanks, pesquisa e organizações de direitos digitais. <strong>O ensaio sobre data colonialism (MC418) já é um writing sample forte</strong>. A tese é o passo seguinte.</p>
+        <div class="opp-meta">
+          <span class="opp-tag">Primeira publicação EN</span>
+          <span class="opp-tag">Inglês</span>
+          <span class="opp-tag">Critical data</span>
+        </div>
+        <a class="opp-link" href="https://logicmag.io/submit/" target="_blank">logicmag.io/submit</a>
+        <a class="opp-link" href="https://nplusonemag.com/about/submissions/" target="_blank">n+1 submissions</a>
+        <a class="opp-link" href="https://reallifemag.com/contact/" target="_blank">Real Life</a>
+      </div>
+
+      <div class="opp-card lit">
+        <div class="opp-header">
+          <div>
+            <div class="opp-title">Residências literárias internacionais</div>
+            <div class="opp-univ">Hedgebrook · Ragdale · Civitella Ranieri · FABER Residency</div>
+          </div>
+          <div class="fit-badge med">Médio prazo</div>
+        </div>
+        <p class="opp-desc">Residências literárias oferecem tempo, espaço e comunidade para escrever. <strong>Hedgebrook</strong> (EUA) é focada em mulheres escritoras. <strong>Ragdale</strong> (EUA) aceita ensaístas e ficcionistas. <strong>Civitella Ranieri</strong> (Itália) tem fellowship internacional. <strong>FABER Residency</strong> (Espanha) é para escritoras com foco em Europa e América Latina. Com uma publicação no currículo, essas residências se tornam candidaturas competitivas.</p>
+        <div class="opp-meta">
+          <span class="opp-tag">Após primeira publicação</span>
+          <span class="opp-tag">Escrita criativa</span>
+          <span class="opp-tag">Comunidade</span>
+        </div>
+        <a class="opp-link" href="https://www.hedgebrook.org/residency/" target="_blank">hedgebrook.org</a>
+        <a class="opp-link" href="https://civitella.org/residency/fellowship/" target="_blank">civitella.org</a>
+        <a class="opp-link" href="https://faberresidency.com/" target="_blank">faberresidency.com</a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- RODAPÉ -->
+  <div style="text-align:center;padding-top:40px;border-top:1px solid var(--border);">
+    <div style="font-family:'Playfair Display',serif;font-size:20px;font-style:italic;color:var(--muted);margin-bottom:8px;">Para uma Carreira sem Fronteiras</div>
+    <div style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:.08em;">Mentoria de Carreira Internacional · Mapa de Possibilidades · Junho de 2026</div>
+  </div>
+
+</div>
+
+<button class="print-btn" onclick="window.print()">↓ Salvar PDF</button>
+
+</body>
+</html>
